@@ -1,0 +1,52 @@
+.spin-wheel-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  user-select: none;
+}
+
+.wheel {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 5px solid #333;
+  transition: transform 0s;
+  /* default */
+  transform: rotate(0deg);
+  /* transition ใช้ dynamic ผ่าน TS */
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 1px 1px 4px #000, 0 0 2px #000;
+}
+
+.pointer {
+  font-size: 28px;
+  color: #222;
+  margin-bottom: -12px;
+  z-index: 5;
+}
+
+.spin-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+.spin-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

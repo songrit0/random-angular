@@ -1,0 +1,19 @@
+<div class="spin-wheel-wrapper">
+  <!-- pointer -->
+  <div class="pointer" style="transform: rotate(0deg) translate(0px, 18px) rotate(180deg);">▲</div>
+
+  <!-- วงล้อ -->
+  <div class="wheel" [style.background]="wheelGradient"
+    [style.transition]="'transform ' + currentSpinDuration + 's cubic-bezier(.17,.67,.34,1)'"
+    [style.transform]="'rotate(' + rotation + 'deg)'" (click)="startSpin(5, true)" title="คลิกเพื่อหมุน">
+
+    <ng-container *ngFor="let item of items; let i = index">
+      <div class="label" [style.transform]="labelRotation(i)">
+        {{ item }}
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- ปุ่ม -->
+  <button class="spin-btn" (click)="startSpin(10, true)">Spin</button>
+</div>
